@@ -38,7 +38,7 @@
           "tunnel"
         ]
       ],
-      "order": 48
+      "order": 1
     },
     {
       "id": "River",
@@ -84,7 +84,7 @@
           1
         ]
       ],
-      "order": 49
+      "order": 3
     },
     {
       "id": "River intermittent",
@@ -133,7 +133,7 @@
           1
         ]
       ],
-      "order": 50
+      "order": 5
     },
     {
       "id": "Other waterway",
@@ -179,7 +179,7 @@
           1
         ]
       ],
-      "order": 51
+      "order": 7
     },
     {
       "id": "Other waterway intermittent",
@@ -229,7 +229,7 @@
           1
         ]
       ],
-      "order": 52
+      "order": 9
     },
     {
       "id": "River bridge outline",
@@ -282,7 +282,7 @@
           "bridge"
         ]
       ],
-      "order": 152
+      "order": 113
     },
     {
       "id": "River bridge",
@@ -322,7 +322,7 @@
           "bridge"
         ]
       ],
-      "order": 153
+      "order": 114
     },
     {
       "id": "River labels",
@@ -377,7 +377,7 @@
           "LineString"
         ]
       ],
-      "order": 197
+      "order": 158
     }
   ]
 }
