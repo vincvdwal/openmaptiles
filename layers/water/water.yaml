@@ -56,8 +56,8 @@ layer:
                                                 ]
                                 lake:
                                 ocean:
-                                # swimming_pool:
-                                #   leisure: 'swimming_pool'
+                                swimming_pool:
+                                        leisure: "swimming_pool"
                 intermittent:
                         description: |
                                 Mark with `1` if it is an [intermittent](http://wiki.openstreetmap.org/wiki/Key:intermittent) water polygon.

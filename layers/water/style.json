@@ -21,7 +21,7 @@
           1
         ]
       ],
-      "order": 11
+      "order": 8
     },
     {
       "id": "Water",
@@ -48,7 +48,7 @@
           "tunnel"
         ]
       ],
-      "order": 13
+      "order": 10
     }
   ]
 }

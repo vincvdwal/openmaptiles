@@ -84,7 +84,7 @@
           1
         ]
       ],
-      "order": 3
+      "order": 2
     },
     {
       "id": "River intermittent",
@@ -133,7 +133,7 @@
           1
         ]
       ],
-      "order": 5
+      "order": 4
     },
     {
       "id": "Other waterway",
@@ -179,7 +179,7 @@
           1
         ]
       ],
-      "order": 7
+      "order": 5
     },
     {
       "id": "Other waterway intermittent",
@@ -229,7 +229,7 @@
           1
         ]
       ],
-      "order": 9
+      "order": 7
     },
     {
       "id": "River bridge outline",

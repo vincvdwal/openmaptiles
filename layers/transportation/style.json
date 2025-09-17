@@ -76,7 +76,7 @@
           "tunnel"
         ]
       ],
-      "order": 16
+      "order": 12
     },
     {
       "id": "Service tunnel outline",
@@ -126,7 +126,7 @@
           "track"
         ]
       ],
-      "order": 18
+      "order": 13
     },
     {
       "id": "Link tunnel outline",
@@ -181,7 +181,7 @@
           0
         ]
       ],
-      "order": 20
+      "order": 15
     },
     {
       "id": "Street tunnel outline",
@@ -243,7 +243,7 @@
           "street_limited"
         ]
       ],
-      "order": 22
+      "order": 16
     },
     {
       "id": "Tertiary tunnel outline",
@@ -314,7 +314,7 @@
           "tertiary"
         ]
       ],
-      "order": 23
+      "order": 18
     },
     {
       "id": "Secondary tunnel outline",
@@ -385,7 +385,7 @@
           "secondary"
         ]
       ],
-      "order": 24
+      "order": 19
     },
     {
       "id": "Trunk tunnel outline",
@@ -458,7 +458,7 @@
           "trunk"
         ]
       ],
-      "order": 25
+      "order": 21
     },
     {
       "id": "Trunk tunnel under construction outline",
@@ -520,7 +520,7 @@
           "trunk_construction"
         ]
       ],
-      "order": 26
+      "order": 23
     },
     {
       "id": "Primary tunnel outline",
@@ -593,7 +593,7 @@
           "primary"
         ]
       ],
-      "order": 27
+      "order": 24
     },
     {
       "id": "Highway tunnel under construction outline",
@@ -653,7 +653,7 @@
           "tunnel"
         ]
       ],
-      "order": 28
+      "order": 26
     },
     {
       "id": "Highway tunnel outline",
@@ -713,7 +713,7 @@
           "tunnel"
         ]
       ],
-      "order": 29
+      "order": 27
     },
     {
       "id": "Path tunnel second outline",
@@ -774,7 +774,7 @@
           "path"
         ]
       ],
-      "order": 30
+      "order": 29
     },
     {
       "id": "Path tunnel outline",
@@ -835,7 +835,7 @@
           "path"
         ]
       ],
-      "order": 31
+      "order": 30
     },
     {
       "id": "Cycleway path tunnel",
@@ -907,7 +907,7 @@
           ]
         ]
       ],
-      "order": 33
+      "order": 32
     },
     {
       "id": "Bridleway path tunnel",
@@ -984,7 +984,7 @@
           "designated"
         ]
       ],
-      "order": 35
+      "order": 33
     },
     {
       "id": "Footway path tunnel",
@@ -1059,7 +1059,7 @@
           "designated"
         ]
       ],
-      "order": 36
+      "order": 34
     },
     {
       "id": "Highway link tunnel",
@@ -1135,7 +1135,7 @@
           "tunnel"
         ]
       ],
-      "order": 37
+      "order": 35
     },
     {
       "id": "Service tunnel",
@@ -1190,7 +1190,7 @@
           "track"
         ]
       ],
-      "order": 38
+      "order": 36
     },
     {
       "id": "Service tunnel under construction",
@@ -1249,7 +1249,7 @@
           "track_construction"
         ]
       ],
-      "order": 39
+      "order": 37
     },
     {
       "id": "Link tunnel",
@@ -1303,7 +1303,7 @@
           0
         ]
       ],
-      "order": 40
+      "order": 38
     },
     {
       "id": "Minor tunnel",
@@ -1349,7 +1349,7 @@
           "minor"
         ]
       ],
-      "order": 41
+      "order": 39
     },
     {
       "id": "Minor tunnel under construction",
@@ -1399,7 +1399,7 @@
           "minor_construction"
         ]
       ],
-      "order": 42
+      "order": 40
     },
     {
       "id": "Tertiary tunnel",
@@ -1464,7 +1464,7 @@
           "tertiary"
         ]
       ],
-      "order": 43
+      "order": 41
     },
     {
       "id": "Tertiary tunnel under construction",
@@ -1533,7 +1533,7 @@
           "tertiary_construction"
         ]
       ],
-      "order": 44
+      "order": 42
     },
     {
       "id": "Secondary tunnel",
@@ -1611,7 +1611,7 @@
           "secondary"
         ]
       ],
-      "order": 45
+      "order": 44
     },
     {
       "id": "Secondary tunnel under construction",
@@ -1693,7 +1693,7 @@
           "secondary_construction"
         ]
       ],
-      "order": 46
+      "order": 45
     },
     {
       "id": "Primary tunnel",
@@ -3424,7 +3424,7 @@
           "tunnel"
         ]
       ],
-      "order": 73
+      "order": 72
     },
     {
       "id": "Steps path outline",
@@ -3486,7 +3486,7 @@
           "steps"
         ]
       ],
-      "order": 75
+      "order": 73
     },
     {
       "id": "Bridleway path outline",
@@ -3561,7 +3561,7 @@
           "designated"
         ]
       ],
-      "order": 77
+      "order": 74
     },
     {
       "id": "Cycleway path outline",
@@ -3631,7 +3631,7 @@
           ]
         ]
       ],
-      "order": 78
+      "order": 75
     },
     {
       "id": "Footway path outline",
@@ -3704,7 +3704,7 @@
           "designated"
         ]
       ],
-      "order": 79
+      "order": 76
     },
     {
       "id": "Cycleway path",
@@ -3777,7 +3777,7 @@
           ]
         ]
       ],
-      "order": 80
+      "order": 77
     },
     {
       "id": "Steps path",
@@ -3842,7 +3842,7 @@
           "steps"
         ]
       ],
-      "order": 81
+      "order": 78
     },
     {
       "id": "Bridleway path",
@@ -3920,7 +3920,7 @@
           "designated"
         ]
       ],
-      "order": 82
+      "order": 79
     },
     {
       "id": "Footway path",
@@ -4000,7 +4000,7 @@
           "designated"
         ]
       ],
-      "order": 83
+      "order": 80
     },
     {
       "id": "Primary road link",
@@ -4068,7 +4068,7 @@
           "primary"
         ]
       ],
-      "order": 84
+      "order": 81
     },
     {
       "id": "Trunk road link",
@@ -4144,7 +4144,7 @@
           "trunk"
         ]
       ],
-      "order": 85
+      "order": 82
     },
     {
       "id": "Highway road link",
@@ -4228,7 +4228,7 @@
           1
         ]
       ],
-      "order": 86
+      "order": 83
     },
     {
       "id": "Service road",
@@ -4293,7 +4293,7 @@
           "track"
         ]
       ],
-      "order": 87
+      "order": 84
     },
     {
       "id": "Service road under construction",
@@ -4360,7 +4360,7 @@
           "track_construction"
         ]
       ],
-      "order": 88
+      "order": 86
     },
     {
       "id": "Raceway road",
@@ -4422,7 +4422,7 @@
           "raceway"
         ]
       ],
-      "order": 89
+      "order": 87
     },
     {
       "id": "Minor road under construction",
@@ -4477,7 +4477,7 @@
           "minor_construction"
         ]
       ],
-      "order": 90
+      "order": 89
     },
     {
       "id": "Minor road under construction dash",
@@ -4545,7 +4545,7 @@
           "minor_construction"
         ]
       ],
-      "order": 91
+      "order": 90
     },
     {
       "id": "Minor road",
