@@ -30,6 +30,7 @@ CREATE OR REPLACE FUNCTION layer_transportation(bbox geometry, zoom_level int)
                 foot       text,
                 horse      text,
                 mtb_scale  text,
+                official   int,
                 surface    text
             )
 AS
@@ -70,6 +71,14 @@ SELECT osm_id,
        NULLIF(foot, '') AS foot,
        NULLIF(horse, '') AS horse,
        NULLIF(mtb_scale, '') AS mtb_scale,
+       CASE WHEN highway IN ('path', 'footway', 'cycleway', 'bridleway')
+            THEN
+                CASE WHEN informal = 'yes' THEN 0
+                     WHEN informal = 'no' OR operator != '' THEN 1
+                     ELSE NULL
+                END
+            ELSE NULL
+       END AS official,
        NULLIF(surface, '') AS surface
 FROM (
          -- etldoc: osm_transportation_merge_linestring_gen_z4 -> layer_transportation:z4
@@ -99,6 +108,8 @@ FROM (
                 NULL AS foot,
                 NULL AS horse,
                 NULL AS mtb_scale,
+                NULL AS operator,
+                NULL AS informal,
                 NULL AS surface,
                 z_order
          FROM osm_transportation_merge_linestring_gen_z4
@@ -132,6 +143,8 @@ FROM (
                 NULL AS foot,
                 NULL AS horse,
                 NULL AS mtb_scale,
+                NULL AS operator,
+                NULL AS informal,
                 NULL AS surface,
                 z_order
          FROM osm_transportation_merge_linestring_gen_z5
@@ -165,6 +178,8 @@ FROM (
                 NULL AS foot,
                 NULL AS horse,
                 NULL AS mtb_scale,
+                NULL AS operator,
+                NULL AS informal,
                 NULL AS surface,
                 z_order
          FROM osm_transportation_merge_linestring_gen_z6
@@ -198,6 +213,8 @@ FROM (
                 NULL AS foot,
                 NULL AS horse,
                 NULL AS mtb_scale,
+                NULL AS operator,
+                NULL AS informal,
                 NULL AS surface,
                 z_order
          FROM osm_transportation_merge_linestring_gen_z7
@@ -231,6 +248,8 @@ FROM (
                 NULL AS foot,
                 NULL AS horse,
                 NULL AS mtb_scale,
+                NULL AS operator,
+                NULL AS informal,
                 NULL AS surface,
                 z_order
          FROM osm_transportation_merge_linestring_gen_z8
@@ -264,6 +283,8 @@ FROM (
                 foot,
                 horse,
                 mtb_scale,
+                operator,
+                informal,
                 NULL AS surface,
                 z_order
          FROM osm_transportation_merge_linestring_gen_z9
@@ -297,6 +318,8 @@ FROM (
                 foot,
                 horse,
                 mtb_scale,
+                operator,
+                informal,
                 NULL AS surface,
                 z_order
          FROM osm_transportation_merge_linestring_gen_z10
@@ -330,6 +353,8 @@ FROM (
                 foot,
                 horse,
                 mtb_scale,
+                operator,
+                informal,
                 NULL AS surface,
                 z_order
          FROM osm_transportation_merge_linestring_gen_z11
@@ -368,6 +393,8 @@ FROM (
                 foot,
                 horse,
                 mtb_scale,
+                hl.operator,
+                hl.informal,
                 surface_value(COALESCE(NULLIF(surface, ''), tracktype)) AS "surface",
                 hl.z_order
          FROM osm_highway_linestring hl
@@ -420,6 +447,8 @@ FROM (
                 NULL AS foot,
                 NULL AS horse,
                 NULL AS mtb_scale,
+                NULL AS operator,
+                NULL AS informal,
                 NULL AS surface,
                 z_order
          FROM osm_railway_linestring_gen_z8
@@ -456,6 +485,8 @@ FROM (
                 NULL AS foot,
                 NULL AS horse,
                 NULL AS mtb_scale,
+                NULL AS operator,
+                NULL AS informal,
                 NULL AS surface,
                 z_order
          FROM osm_railway_linestring_gen_z9
@@ -492,6 +523,8 @@ FROM (
                 NULL AS foot,
                 NULL AS horse,
                 NULL AS mtb_scale,
+                NULL AS operator,
+                NULL AS informal,
                 NULL AS surface,
                 z_order
          FROM osm_railway_linestring_gen_z10
@@ -527,6 +560,8 @@ FROM (
                 NULL AS foot,
                 NULL AS horse,
                 NULL AS mtb_scale,
+                NULL AS operator,
+                NULL AS informal,
                 NULL AS surface,
                 z_order
          FROM osm_railway_linestring_gen_z11
@@ -562,6 +597,8 @@ FROM (
                 NULL AS foot,
                 NULL AS horse,
                 NULL AS mtb_scale,
+                NULL AS operator,
+                NULL AS informal,
                 NULL AS surface,
                 z_order
          FROM osm_railway_linestring_gen_z12
@@ -598,6 +635,8 @@ FROM (
                 NULL AS foot,
                 NULL AS horse,
                 NULL AS mtb_scale,
+                NULL AS operator,
+                NULL AS informal,
                 NULL AS surface,
                 z_order
          FROM osm_railway_linestring
@@ -607,448 +646,474 @@ FROM (
            OR zoom_level >= 14
          UNION ALL
 
-         -- -- etldoc: osm_aerialway_linestring_gen_z12  ->  layer_transportation:z12
-         -- SELECT osm_id,
-         --        geometry,
-         --        NULL AS highway,
-         --        NULL AS construction,
-         --        NULL AS network,
-         --        NULL AS railway,
-         --        aerialway,
-         --        NULL AS shipway,
-         --        NULL AS public_transport,
-         --        service_value(service) AS service,
-         --        NULL::text AS access,
-         --        NULL::boolean AS toll,
-         --        is_bridge,
-         --        is_tunnel,
-         --        is_ford,
-         --        NULL::boolean AS expressway,
-         --        is_ramp,
-         --        NULL::int AS is_oneway,
-         --        NULL AS man_made,
-         --        layer,
-         --        NULL::int AS level,
-         --        NULL::boolean AS indoor,
-         --        NULL AS bicycle,
-         --        NULL AS foot,
-         --        NULL AS horse,
-         --        NULL AS mtb_scale,
-         --        NULL AS surface,
-         --        z_order
-         -- FROM osm_aerialway_linestring_gen_z12
-         -- WHERE zoom_level = 12
-         -- UNION ALL
+         -- etldoc: osm_aerialway_linestring_gen_z12  ->  layer_transportation:z12
+       --   SELECT osm_id,
+       --          geometry,
+       --          NULL AS highway,
+       --          NULL AS construction,
+       --          NULL AS network,
+       --          NULL AS railway,
+       --          aerialway,
+       --          NULL AS shipway,
+       --          NULL AS public_transport,
+       --          service_value(service) AS service,
+       --          NULL::text AS access,
+       --          NULL::boolean AS toll,
+       --          is_bridge,
+       --          is_tunnel,
+       --          is_ford,
+       --          NULL::boolean AS expressway,
+       --          is_ramp,
+       --          NULL::int AS is_oneway,
+       --          NULL AS man_made,
+       --          layer,
+       --          NULL::int AS level,
+       --          NULL::boolean AS indoor,
+       --          NULL AS bicycle,
+       --          NULL AS foot,
+       --          NULL AS horse,
+       --          NULL AS mtb_scale,
+       --          NULL AS operator,
+       --          NULL AS informal,
+       --          NULL AS surface,
+       --          z_order
+       --   FROM osm_aerialway_linestring_gen_z12
+       --   WHERE zoom_level = 12
+       --   UNION ALL
 
-         -- -- etldoc: osm_aerialway_linestring ->  layer_transportation:z13
-         -- -- etldoc: osm_aerialway_linestring ->  layer_transportation:z14_
-         -- SELECT osm_id,
-         --        geometry,
-         --        NULL AS highway,
-         --        NULL AS construction,
-         --        NULL AS network,
-         --        NULL AS railway,
-         --        aerialway,
-         --        NULL AS shipway,
-         --        NULL AS public_transport,
-         --        service_value(service) AS service,
-         --        NULL::text AS access,
-         --        NULL::boolean AS toll,
-         --        is_bridge,
-         --        is_tunnel,
-         --        is_ford,
-         --        NULL::boolean AS expressway,
-         --        is_ramp,
-         --        NULL::int AS is_oneway,
-         --        NULL AS man_made,
-         --        layer,
-         --        NULL::int AS level,
-         --        NULL::boolean AS indoor,
-         --        NULL AS bicycle,
-         --        NULL AS foot,
-         --        NULL AS horse,
-         --        NULL AS mtb_scale,
-         --        NULL AS surface,
-         --        z_order
-         -- FROM osm_aerialway_linestring
-         -- WHERE zoom_level >= 13
-         -- UNION ALL
+       --   -- etldoc: osm_aerialway_linestring ->  layer_transportation:z13
+       --   -- etldoc: osm_aerialway_linestring ->  layer_transportation:z14_
+       --   SELECT osm_id,
+       --          geometry,
+       --          NULL AS highway,
+       --          NULL AS construction,
+       --          NULL AS network,
+       --          NULL AS railway,
+       --          aerialway,
+       --          NULL AS shipway,
+       --          NULL AS public_transport,
+       --          service_value(service) AS service,
+       --          NULL::text AS access,
+       --          NULL::boolean AS toll,
+       --          is_bridge,
+       --          is_tunnel,
+       --          is_ford,
+       --          NULL::boolean AS expressway,
+       --          is_ramp,
+       --          NULL::int AS is_oneway,
+       --          NULL AS man_made,
+       --          layer,
+       --          NULL::int AS level,
+       --          NULL::boolean AS indoor,
+       --          NULL AS bicycle,
+       --          NULL AS foot,
+       --          NULL AS horse,
+       --          NULL AS mtb_scale,
+       --          NULL AS operator,
+       --          NULL AS informal,
+       --          NULL AS surface,
+       --          z_order
+       --   FROM osm_aerialway_linestring
+       --   WHERE zoom_level >= 13
+       --   UNION ALL
 
-         -- -- etldoc: osm_shipway_linestring_gen_z4  ->  layer_transportation:z4
-         -- SELECT osm_id,
-         --        geometry,
-         --        NULL AS highway,
-         --        NULL AS construction,
-         --        NULL AS network,
-         --        NULL AS railway,
-         --        NULL AS aerialway,
-         --        shipway,
-         --        NULL AS public_transport,
-         --        service_value(service) AS service,
-         --        NULL::text AS access,
-         --        NULL::boolean AS toll,
-         --        is_bridge,
-         --        is_tunnel,
-         --        is_ford,
-         --        NULL::boolean AS expressway,
-         --        is_ramp,
-         --        NULL::int AS is_oneway,
-         --        NULL AS man_made,
-         --        layer,
-         --        NULL::int AS level,
-         --        NULL::boolean AS indoor,
-         --        NULL AS bicycle,
-         --        NULL AS foot,
-         --        NULL AS horse,
-         --        NULL AS mtb_scale,
-         --        NULL AS surface,
-         --        z_order
-         -- FROM osm_shipway_linestring_gen_z4
-         -- WHERE zoom_level = 4
-         -- UNION ALL
+       --   -- etldoc: osm_shipway_linestring_gen_z4  ->  layer_transportation:z4
+       --   SELECT osm_id,
+       --          geometry,
+       --          NULL AS highway,
+       --          NULL AS construction,
+       --          NULL AS network,
+       --          NULL AS railway,
+       --          NULL AS aerialway,
+       --          shipway,
+       --          NULL AS public_transport,
+       --          service_value(service) AS service,
+       --          NULL::text AS access,
+       --          NULL::boolean AS toll,
+       --          is_bridge,
+       --          is_tunnel,
+       --          is_ford,
+       --          NULL::boolean AS expressway,
+       --          is_ramp,
+       --          NULL::int AS is_oneway,
+       --          NULL AS man_made,
+       --          layer,
+       --          NULL::int AS level,
+       --          NULL::boolean AS indoor,
+       --          NULL AS bicycle,
+       --          NULL AS foot,
+       --          NULL AS horse,
+       --          NULL AS mtb_scale,
+       --          NULL AS operator,
+       --          NULL AS informal,
+       --          NULL AS surface,
+       --          z_order
+       --   FROM osm_shipway_linestring_gen_z4
+       --   WHERE zoom_level = 4
+       --   UNION ALL
 
-         -- -- etldoc: osm_shipway_linestring_gen_z5  ->  layer_transportation:z5
-         -- SELECT osm_id,
-         --        geometry,
-         --        NULL AS highway,
-         --        NULL AS construction,
-         --        NULL AS network,
-         --        NULL AS railway,
-         --        NULL AS aerialway,
-         --        shipway,
-         --        NULL AS public_transport,
-         --        service_value(service) AS service,
-         --        NULL::text AS access,
-         --        NULL::boolean AS toll,
-         --        is_bridge,
-         --        is_tunnel,
-         --        is_ford,
-         --        NULL::boolean AS expressway,
-         --        is_ramp,
-         --        NULL::int AS is_oneway,
-         --        NULL AS man_made,
-         --        layer,
-         --        NULL::int AS level,
-         --        NULL::boolean AS indoor,
-         --        NULL AS bicycle,
-         --        NULL AS foot,
-         --        NULL AS horse,
-         --        NULL AS mtb_scale,
-         --        NULL AS surface,
-         --        z_order
-         -- FROM osm_shipway_linestring_gen_z5
-         -- WHERE zoom_level = 5
-         -- UNION ALL
+       --   -- etldoc: osm_shipway_linestring_gen_z5  ->  layer_transportation:z5
+       --   SELECT osm_id,
+       --          geometry,
+       --          NULL AS highway,
+       --          NULL AS construction,
+       --          NULL AS network,
+       --          NULL AS railway,
+       --          NULL AS aerialway,
+       --          shipway,
+       --          NULL AS public_transport,
+       --          service_value(service) AS service,
+       --          NULL::text AS access,
+       --          NULL::boolean AS toll,
+       --          is_bridge,
+       --          is_tunnel,
+       --          is_ford,
+       --          NULL::boolean AS expressway,
+       --          is_ramp,
+       --          NULL::int AS is_oneway,
+       --          NULL AS man_made,
+       --          layer,
+       --          NULL::int AS level,
+       --          NULL::boolean AS indoor,
+       --          NULL AS bicycle,
+       --          NULL AS foot,
+       --          NULL AS horse,
+       --          NULL AS mtb_scale,
+       --          NULL AS operator,
+       --          NULL AS informal,
+       --          NULL AS surface,
+       --          z_order
+       --   FROM osm_shipway_linestring_gen_z5
+       --   WHERE zoom_level = 5
+       --   UNION ALL
 
-         -- -- etldoc: osm_shipway_linestring_gen_z6  ->  layer_transportation:z6
-         -- SELECT osm_id,
-         --        geometry,
-         --        NULL AS highway,
-         --        NULL AS construction,
-         --        NULL AS network,
-         --        NULL AS railway,
-         --        NULL AS aerialway,
-         --        shipway,
-         --        NULL AS public_transport,
-         --        service_value(service) AS service,
-         --        NULL::text AS access,
-         --        NULL::boolean AS toll,
-         --        is_bridge,
-         --        is_tunnel,
-         --        is_ford,
-         --        NULL::boolean AS expressway,
-         --        is_ramp,
-         --        NULL::int AS is_oneway,
-         --        NULL AS man_made,
-         --        layer,
-         --        NULL::int AS level,
-         --        NULL::boolean AS indoor,
-         --        NULL AS bicycle,
-         --        NULL AS foot,
-         --        NULL AS horse,
-         --        NULL AS mtb_scale,
-         --        NULL AS surface,
-         --        z_order
-         -- FROM osm_shipway_linestring_gen_z6
-         -- WHERE zoom_level = 6
-         -- UNION ALL
+       --   -- etldoc: osm_shipway_linestring_gen_z6  ->  layer_transportation:z6
+       --   SELECT osm_id,
+       --          geometry,
+       --          NULL AS highway,
+       --          NULL AS construction,
+       --          NULL AS network,
+       --          NULL AS railway,
+       --          NULL AS aerialway,
+       --          shipway,
+       --          NULL AS public_transport,
+       --          service_value(service) AS service,
+       --          NULL::text AS access,
+       --          NULL::boolean AS toll,
+       --          is_bridge,
+       --          is_tunnel,
+       --          is_ford,
+       --          NULL::boolean AS expressway,
+       --          is_ramp,
+       --          NULL::int AS is_oneway,
+       --          NULL AS man_made,
+       --          layer,
+       --          NULL::int AS level,
+       --          NULL::boolean AS indoor,
+       --          NULL AS bicycle,
+       --          NULL AS foot,
+       --          NULL AS horse,
+       --          NULL AS mtb_scale,
+       --          NULL AS operator,
+       --          NULL AS informal,
+       --          NULL AS surface,
+       --          z_order
+       --   FROM osm_shipway_linestring_gen_z6
+       --   WHERE zoom_level = 6
+       --   UNION ALL
 
-         -- -- etldoc: osm_shipway_linestring_gen_z7  ->  layer_transportation:z7
-         -- SELECT osm_id,
-         --        geometry,
-         --        NULL AS highway,
-         --        NULL AS construction,
-         --        NULL AS network,
-         --        NULL AS railway,
-         --        NULL AS aerialway,
-         --        shipway,
-         --        NULL AS public_transport,
-         --        service_value(service) AS service,
-         --        NULL::text AS access,
-         --        NULL::boolean AS toll,
-         --        is_bridge,
-         --        is_tunnel,
-         --        is_ford,
-         --        NULL::boolean AS expressway,
-         --        is_ramp,
-         --        NULL::int AS is_oneway,
-         --        NULL AS man_made,
-         --        layer,
-         --        NULL::int AS level,
-         --        NULL::boolean AS indoor,
-         --        NULL AS bicycle,
-         --        NULL AS foot,
-         --        NULL AS horse,
-         --        NULL AS mtb_scale,
-         --        NULL AS surface,
-         --        z_order
-         -- FROM osm_shipway_linestring_gen_z7
-         -- WHERE zoom_level = 7
-         -- UNION ALL
+       --   -- etldoc: osm_shipway_linestring_gen_z7  ->  layer_transportation:z7
+       --   SELECT osm_id,
+       --          geometry,
+       --          NULL AS highway,
+       --          NULL AS construction,
+       --          NULL AS network,
+       --          NULL AS railway,
+       --          NULL AS aerialway,
+       --          shipway,
+       --          NULL AS public_transport,
+       --          service_value(service) AS service,
+       --          NULL::text AS access,
+       --          NULL::boolean AS toll,
+       --          is_bridge,
+       --          is_tunnel,
+       --          is_ford,
+       --          NULL::boolean AS expressway,
+       --          is_ramp,
+       --          NULL::int AS is_oneway,
+       --          NULL AS man_made,
+       --          layer,
+       --          NULL::int AS level,
+       --          NULL::boolean AS indoor,
+       --          NULL AS bicycle,
+       --          NULL AS foot,
+       --          NULL AS horse,
+       --          NULL AS mtb_scale,
+       --          NULL AS operator,
+       --          NULL AS informal,
+       --          NULL AS surface,
+       --          z_order
+       --   FROM osm_shipway_linestring_gen_z7
+       --   WHERE zoom_level = 7
+       --   UNION ALL
 
-         -- -- etldoc: osm_shipway_linestring_gen_z8  ->  layer_transportation:z8
-         -- SELECT osm_id,
-         --        geometry,
-         --        NULL AS highway,
-         --        NULL AS construction,
-         --        NULL AS network,
-         --        NULL AS railway,
-         --        NULL AS aerialway,
-         --        shipway,
-         --        NULL AS public_transport,
-         --        service_value(service) AS service,
-         --        NULL::text AS access,
-         --        NULL::boolean AS toll,
-         --        is_bridge,
-         --        is_tunnel,
-         --        is_ford,
-         --        NULL::boolean AS expressway,
-         --        is_ramp,
-         --        NULL::int AS is_oneway,
-         --        NULL AS man_made,
-         --        layer,
-         --        NULL::int AS level,
-         --        NULL::boolean AS indoor,
-         --        NULL AS bicycle,
-         --        NULL AS foot,
-         --        NULL AS horse,
-         --        NULL AS mtb_scale,
-         --        NULL AS surface,
-         --        z_order
-         -- FROM osm_shipway_linestring_gen_z8
-         -- WHERE zoom_level = 8
-         -- UNION ALL
+       --   -- etldoc: osm_shipway_linestring_gen_z8  ->  layer_transportation:z8
+       --   SELECT osm_id,
+       --          geometry,
+       --          NULL AS highway,
+       --          NULL AS construction,
+       --          NULL AS network,
+       --          NULL AS railway,
+       --          NULL AS aerialway,
+       --          shipway,
+       --          NULL AS public_transport,
+       --          service_value(service) AS service,
+       --          NULL::text AS access,
+       --          NULL::boolean AS toll,
+       --          is_bridge,
+       --          is_tunnel,
+       --          is_ford,
+       --          NULL::boolean AS expressway,
+       --          is_ramp,
+       --          NULL::int AS is_oneway,
+       --          NULL AS man_made,
+       --          layer,
+       --          NULL::int AS level,
+       --          NULL::boolean AS indoor,
+       --          NULL AS bicycle,
+       --          NULL AS foot,
+       --          NULL AS horse,
+       --          NULL AS mtb_scale,
+       --          NULL AS operator,
+       --          NULL AS informal,
+       --          NULL AS surface,
+       --          z_order
+       --   FROM osm_shipway_linestring_gen_z8
+       --   WHERE zoom_level = 8
+       --   UNION ALL
 
-         -- -- etldoc: osm_shipway_linestring_gen_z9  ->  layer_transportation:z9
-         -- SELECT osm_id,
-         --        geometry,
-         --        NULL AS highway,
-         --        NULL AS construction,
-         --        NULL AS network,
-         --        NULL AS railway,
-         --        NULL AS aerialway,
-         --        shipway,
-         --        NULL AS public_transport,
-         --        service_value(service) AS service,
-         --        NULL::text AS access,
-         --        NULL::boolean AS toll,
-         --        is_bridge,
-         --        is_tunnel,
-         --        is_ford,
-         --        NULL::boolean AS expressway,
-         --        is_ramp,
-         --        NULL::int AS is_oneway,
-         --        NULL AS man_made,
-         --        layer,
-         --        NULL::int AS level,
-         --        NULL::boolean AS indoor,
-         --        NULL AS bicycle,
-         --        NULL AS foot,
-         --        NULL AS horse,
-         --        NULL AS mtb_scale,
-         --        NULL AS surface,
-         --        z_order
-         -- FROM osm_shipway_linestring_gen_z9
-         -- WHERE zoom_level = 9
-         -- UNION ALL
+       --   -- etldoc: osm_shipway_linestring_gen_z9  ->  layer_transportation:z9
+       --   SELECT osm_id,
+       --          geometry,
+       --          NULL AS highway,
+       --          NULL AS construction,
+       --          NULL AS network,
+       --          NULL AS railway,
+       --          NULL AS aerialway,
+       --          shipway,
+       --          NULL AS public_transport,
+       --          service_value(service) AS service,
+       --          NULL::text AS access,
+       --          NULL::boolean AS toll,
+       --          is_bridge,
+       --          is_tunnel,
+       --          is_ford,
+       --          NULL::boolean AS expressway,
+       --          is_ramp,
+       --          NULL::int AS is_oneway,
+       --          NULL AS man_made,
+       --          layer,
+       --          NULL::int AS level,
+       --          NULL::boolean AS indoor,
+       --          NULL AS bicycle,
+       --          NULL AS foot,
+       --          NULL AS horse,
+       --          NULL AS mtb_scale,
+       --          NULL AS operator,
+       --          NULL AS informal,
+       --          NULL AS surface,
+       --          z_order
+       --   FROM osm_shipway_linestring_gen_z9
+       --   WHERE zoom_level = 9
+       --   UNION ALL
 
-         -- -- etldoc: osm_shipway_linestring_gen_z10  ->  layer_transportation:z10
-         -- SELECT osm_id,
-         --        geometry,
-         --        NULL AS highway,
-         --        NULL AS construction,
-         --        NULL AS network,
-         --        NULL AS railway,
-         --        NULL AS aerialway,
-         --        shipway,
-         --        NULL AS public_transport,
-         --        service_value(service) AS service,
-         --        NULL::text AS access,
-         --        NULL::boolean AS toll,
-         --        is_bridge,
-         --        is_tunnel,
-         --        is_ford,
-         --        NULL::boolean AS expressway,
-         --        is_ramp,
-         --        NULL::int AS is_oneway,
-         --        NULL AS man_made,
-         --        layer,
-         --        NULL::int AS level,
-         --        NULL::boolean AS indoor,
-         --        NULL AS bicycle,
-         --        NULL AS foot,
-         --        NULL AS horse,
-         --        NULL AS mtb_scale,
-         --        NULL AS surface,
-         --        z_order
-         -- FROM osm_shipway_linestring_gen_z10
-         -- WHERE zoom_level = 10
-         -- UNION ALL
+       --   -- etldoc: osm_shipway_linestring_gen_z10  ->  layer_transportation:z10
+       --   SELECT osm_id,
+       --          geometry,
+       --          NULL AS highway,
+       --          NULL AS construction,
+       --          NULL AS network,
+       --          NULL AS railway,
+       --          NULL AS aerialway,
+       --          shipway,
+       --          NULL AS public_transport,
+       --          service_value(service) AS service,
+       --          NULL::text AS access,
+       --          NULL::boolean AS toll,
+       --          is_bridge,
+       --          is_tunnel,
+       --          is_ford,
+       --          NULL::boolean AS expressway,
+       --          is_ramp,
+       --          NULL::int AS is_oneway,
+       --          NULL AS man_made,
+       --          layer,
+       --          NULL::int AS level,
+       --          NULL::boolean AS indoor,
+       --          NULL AS bicycle,
+       --          NULL AS foot,
+       --          NULL AS horse,
+       --          NULL AS mtb_scale,
+       --          NULL AS operator,
+       --          NULL AS informal,
+       --          NULL AS surface,
+       --          z_order
+       --   FROM osm_shipway_linestring_gen_z10
+       --   WHERE zoom_level = 10
+       --   UNION ALL
 
-         -- -- etldoc: osm_shipway_linestring_gen_z11  ->  layer_transportation:z11
-         -- SELECT osm_id,
-         --        geometry,
-         --        NULL AS highway,
-         --        NULL AS construction,
-         --        NULL AS network,
-         --        NULL AS railway,
-         --        NULL AS aerialway,
-         --        shipway,
-         --        NULL AS public_transport,
-         --        service_value(service) AS service,
-         --        NULL::text AS access,
-         --        NULL::boolean AS toll,
-         --        is_bridge,
-         --        is_tunnel,
-         --        is_ford,
-         --        NULL::boolean AS expressway,
-         --        is_ramp,
-         --        NULL::int AS is_oneway,
-         --        NULL AS man_made,
-         --        layer,
-         --        NULL::int AS level,
-         --        NULL::boolean AS indoor,
-         --        NULL AS bicycle,
-         --        NULL AS foot,
-         --        NULL AS horse,
-         --        NULL AS mtb_scale,
-         --        NULL AS surface,
-         --        z_order
-         -- FROM osm_shipway_linestring_gen_z11
-         -- WHERE zoom_level = 11
-         -- UNION ALL
+       --   -- etldoc: osm_shipway_linestring_gen_z11  ->  layer_transportation:z11
+       --   SELECT osm_id,
+       --          geometry,
+       --          NULL AS highway,
+       --          NULL AS construction,
+       --          NULL AS network,
+       --          NULL AS railway,
+       --          NULL AS aerialway,
+       --          shipway,
+       --          NULL AS public_transport,
+       --          service_value(service) AS service,
+       --          NULL::text AS access,
+       --          NULL::boolean AS toll,
+       --          is_bridge,
+       --          is_tunnel,
+       --          is_ford,
+       --          NULL::boolean AS expressway,
+       --          is_ramp,
+       --          NULL::int AS is_oneway,
+       --          NULL AS man_made,
+       --          layer,
+       --          NULL::int AS level,
+       --          NULL::boolean AS indoor,
+       --          NULL AS bicycle,
+       --          NULL AS foot,
+       --          NULL AS horse,
+       --          NULL AS mtb_scale,
+       --          NULL AS operator,
+       --          NULL AS informal,
+       --          NULL AS surface,
+       --          z_order
+       --   FROM osm_shipway_linestring_gen_z11
+       --   WHERE zoom_level = 11
+       --   UNION ALL
 
-         -- -- etldoc: osm_shipway_linestring_gen_z12  ->  layer_transportation:z12
-         -- SELECT osm_id,
-         --        geometry,
-         --        NULL AS highway,
-         --        NULL AS construction,
-         --        NULL AS network,
-         --        NULL AS railway,
-         --        NULL AS aerialway,
-         --        shipway,
-         --        NULL AS public_transport,
-         --        service_value(service) AS service,
-         --        NULL::text AS access,
-         --        NULL::boolean AS toll,
-         --        is_bridge,
-         --        is_tunnel,
-         --        is_ford,
-         --        NULL::boolean AS expressway,
-         --        is_ramp,
-         --        NULL::int AS is_oneway,
-         --        NULL AS man_made,
-         --        layer,
-         --        NULL::int AS level,
-         --        NULL::boolean AS indoor,
-         --        NULL AS bicycle,
-         --        NULL AS foot,
-         --        NULL AS horse,
-         --        NULL AS mtb_scale,
-         --        NULL AS surface,
-         --        z_order
-         -- FROM osm_shipway_linestring_gen_z12
-         -- WHERE zoom_level = 12
-         -- UNION ALL
+       --   -- etldoc: osm_shipway_linestring_gen_z12  ->  layer_transportation:z12
+       --   SELECT osm_id,
+       --          geometry,
+       --          NULL AS highway,
+       --          NULL AS construction,
+       --          NULL AS network,
+       --          NULL AS railway,
+       --          NULL AS aerialway,
+       --          shipway,
+       --          NULL AS public_transport,
+       --          service_value(service) AS service,
+       --          NULL::text AS access,
+       --          NULL::boolean AS toll,
+       --          is_bridge,
+       --          is_tunnel,
+       --          is_ford,
+       --          NULL::boolean AS expressway,
+       --          is_ramp,
+       --          NULL::int AS is_oneway,
+       --          NULL AS man_made,
+       --          layer,
+       --          NULL::int AS level,
+       --          NULL::boolean AS indoor,
+       --          NULL AS bicycle,
+       --          NULL AS foot,
+       --          NULL AS horse,
+       --          NULL AS mtb_scale,
+       --          NULL AS operator,
+       --          NULL AS informal,
+       --          NULL AS surface,
+       --          z_order
+       --   FROM osm_shipway_linestring_gen_z12
+       --   WHERE zoom_level = 12
+       --   UNION ALL
 
-         -- -- etldoc: osm_shipway_linestring ->  layer_transportation:z13
-         -- -- etldoc: osm_shipway_linestring ->  layer_transportation:z14_
-         -- SELECT osm_id,
-         --        geometry,
-         --        NULL AS highway,
-         --        NULL AS construction,
-         --        NULL AS network,
-         --        NULL AS railway,
-         --        NULL AS aerialway,
-         --        shipway,
-         --        NULL AS public_transport,
-         --        service_value(service) AS service,
-         --        NULL::text AS access,
-         --        NULL::boolean AS toll,
-         --        is_bridge,
-         --        is_tunnel,
-         --        is_ford,
-         --        NULL::boolean AS expressway,
-         --        is_ramp,
-         --        NULL::int AS is_oneway,
-         --        NULL AS man_made,
-         --        layer,
-         --        NULL::int AS level,
-         --        NULL::boolean AS indoor,
-         --        NULL AS bicycle,
-         --        NULL AS foot,
-         --        NULL AS horse,
-         --        NULL AS mtb_scale,
-         --        NULL AS surface,
-         --        z_order
-         -- FROM osm_shipway_linestring
-         -- WHERE zoom_level >= 13
-         -- UNION ALL
+       --   -- etldoc: osm_shipway_linestring ->  layer_transportation:z13
+       --   -- etldoc: osm_shipway_linestring ->  layer_transportation:z14_
+       --   SELECT osm_id,
+       --          geometry,
+       --          NULL AS highway,
+       --          NULL AS construction,
+       --          NULL AS network,
+       --          NULL AS railway,
+       --          NULL AS aerialway,
+       --          shipway,
+       --          NULL AS public_transport,
+       --          service_value(service) AS service,
+       --          NULL::text AS access,
+       --          NULL::boolean AS toll,
+       --          is_bridge,
+       --          is_tunnel,
+       --          is_ford,
+       --          NULL::boolean AS expressway,
+       --          is_ramp,
+       --          NULL::int AS is_oneway,
+       --          NULL AS man_made,
+       --          layer,
+       --          NULL::int AS level,
+       --          NULL::boolean AS indoor,
+       --          NULL AS bicycle,
+       --          NULL AS foot,
+       --          NULL AS horse,
+       --          NULL AS mtb_scale,
+       --          NULL AS operator,
+       --          NULL AS informal,
+       --          NULL AS surface,
+       --          z_order
+       --   FROM osm_shipway_linestring
+       --   WHERE zoom_level >= 13
+       --   UNION ALL
 
-         -- NOTE: We limit the selection of polys because we need to be
-         -- careful to net get false positives here because
-         -- it is possible that closed linestrings appear both as
-         -- highway linestrings and as polygon
-         -- etldoc: osm_highway_polygon ->  layer_transportation:z13
-         -- etldoc: osm_highway_polygon ->  layer_transportation:z14_
-         SELECT osm_id,
-                geometry,
-                highway,
-                NULL AS construction,
-                NULL AS network,
-                NULL AS railway,
-                NULL AS aerialway,
-                NULL AS shipway,
-                public_transport,
-                NULL AS service,
-                NULL::text AS access,
-                NULL::boolean AS toll,
-                CASE
-                    WHEN man_made IN ('bridge') THEN TRUE
-                    ELSE FALSE
-                    END AS is_bridge,
-                FALSE AS is_tunnel,
-                FALSE AS is_ford,
-                NULL::boolean AS expressway,
-                FALSE AS is_ramp,
-                FALSE::int AS is_oneway,
-                man_made,
-                layer,
-                NULL::int AS level,
-                NULL::boolean AS indoor,
-                NULL AS bicycle,
-                NULL AS foot,
-                NULL AS horse,
-                NULL AS mtb_scale,
-                NULL AS surface,
-                z_order
-         FROM osm_highway_polygon
-              -- We do not want underground pedestrian areas for now
-         WHERE zoom_level >= 13
-           AND (
-                 man_made IN ('bridge', 'pier')
-                 OR (is_area AND COALESCE(layer, 0) >= 0)
-             )
+       -- NOTE: We limit the selection of polys because we need to be
+       -- careful to net get false positives here because
+       -- it is possible that closed linestrings appear both as
+       -- highway linestrings and as polygon
+       -- etldoc: osm_highway_polygon ->  layer_transportation:z13
+       -- etldoc: osm_highway_polygon ->  layer_transportation:z14_
+       SELECT osm_id,
+              geometry,
+              highway,
+              NULL AS construction,
+              NULL AS network,
+              NULL AS railway,
+              NULL AS aerialway,
+              NULL AS shipway,
+              public_transport,
+              NULL AS service,
+              NULL::text AS access,
+              NULL::boolean AS toll,
+              CASE
+              WHEN man_made IN ('bridge') THEN TRUE
+              ELSE FALSE
+              END AS is_bridge,
+              FALSE AS is_tunnel,
+              FALSE AS is_ford,
+              NULL::boolean AS expressway,
+              FALSE AS is_ramp,
+              FALSE::int AS is_oneway,
+              man_made,
+              layer,
+              NULL::int AS level,
+              NULL::boolean AS indoor,
+              NULL AS bicycle,
+              NULL AS foot,
+              NULL AS horse,
+              NULL AS mtb_scale,
+              NULL AS operator,
+              NULL AS informal,
+              NULL AS surface,
+              z_order
+       FROM osm_highway_polygon
+       -- We do not want underground pedestrian areas for now
+       WHERE zoom_level >= 13
+       AND (
+              man_made IN ('bridge', 'pier')
+              OR (is_area AND COALESCE(layer, 0) >= 0)
+       )
      ) AS zoom_levels
 WHERE geometry && bbox
 ORDER BY z_order ASC;
