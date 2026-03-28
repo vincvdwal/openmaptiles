@@ -38,7 +38,7 @@
           "neighbourhood"
         ]
       ],
-      "order": 1
+      "order": 3
     },
     {
       "id": "Cemetery",
@@ -67,7 +67,7 @@
           "Polygon"
         ]
       ],
-      "order": 2
+      "order": 6
     },
     {
       "id": "Military",
@@ -96,7 +96,7 @@
           "Polygon"
         ]
       ],
-      "order": 3
+      "order": 9
     },
     {
       "id": "Railway",
@@ -125,7 +125,7 @@
           "Polygon"
         ]
       ],
-      "order": 4
+      "order": 11
     },
     {
       "id": "Garage",
@@ -154,7 +154,7 @@
           "Polygon"
         ]
       ],
-      "order": 5
+      "order": 14
     },
     {
       "id": "Dam",
@@ -183,7 +183,7 @@
           "Polygon"
         ]
       ],
-      "order": 6
+      "order": 17
     },
     {
       "id": "Quarry",
@@ -212,7 +212,7 @@
           "Polygon"
         ]
       ],
-      "order": 7
+      "order": 20
     },
     {
       "id": "Industrial",
@@ -242,7 +242,7 @@
           "Polygon"
         ]
       ],
-      "order": 8
+      "order": 22
     },
     {
       "id": "Retail",
@@ -271,7 +271,7 @@
           "Polygon"
         ]
       ],
-      "order": 9
+      "order": 25
     },
     {
       "id": "Commercial",
@@ -301,7 +301,7 @@
           "Polygon"
         ]
       ],
-      "order": 10
+      "order": 28
     },
     {
       "id": "Education and Health",
@@ -334,7 +334,7 @@
           "Polygon"
         ]
       ],
-      "order": 11
+      "order": 31
     },
     {
       "id": "Stadium",
@@ -364,7 +364,7 @@
           "Polygon"
         ]
       ],
-      "order": 21
+      "order": 43
     },
     {
       "id": "Pitch",
@@ -394,7 +394,7 @@
           "Polygon"
         ]
       ],
-      "order": 22
+      "order": 46
     },
     {
       "id": "Landuse pattern",
@@ -453,7 +453,7 @@
           "quarry"
         ]
       ],
-      "order": 59
+      "order": 85
     },
     {
       "id": "Landuse outline",
@@ -599,7 +599,7 @@
           "dam"
         ]
       ],
-      "order": 60
+      "order": 88
     },
     {
       "id": "Theme park",
@@ -649,7 +649,7 @@
           "zoo"
         ]
       ],
-      "order": 61
+      "order": 91
     }
   ]
 }
